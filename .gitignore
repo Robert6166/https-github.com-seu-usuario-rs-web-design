@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+dist-ssr/
+
+# local env — NUNCA commitar segredos
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
+.vercel
+
+# logs
+npm-debug.log*
+*.local
+
+# previews e imagens soltas na raiz (não fazem parte do site)
+/*.png
+/*.jpg
+/*.jpeg
+
+# backup dos vídeos originais 720p (não é usado no site)
+/public/hero/_orig720/

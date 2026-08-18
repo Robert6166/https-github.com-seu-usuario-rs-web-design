@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-bg text-text font-sans antialiased;
+    background-image: theme("backgroundImage.radial-glow");
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    @apply bg-primary/40 text-white;
+  }
+}
+
+@layer components {
+  /* Container padrão das seções */
+  .section-shell {
+    @apply relative mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Slot de background por seção (arte gerada no GPT vai aqui) */
+  .section-bg {
+    @apply pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-40;
+  }
+
+  /* Overlay para garantir legibilidade sobre a arte */
+  .section-overlay {
+    @apply pointer-events-none absolute inset-0 -z-10 bg-bg/60;
+  }
+}
+
+/* Luz que gira em volta da borda (border beam) */
+@keyframes border-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.border-spin {
+  transform: translate(-50%, -50%);
+  animation: border-rotate 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .border-spin {
+    animation: none;
+  }
+}
+
+/* Carrossel de tecnologias: esteira contínua e fluida (loop perfeito).
+   A lista é duplicada, então -50% reinicia sem emenda. Não pausa no hover. */
+@keyframes tech-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tech-scroll {
+  animation: tech-scroll 18s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-scroll {
+    animation: none;
+  }
+}
